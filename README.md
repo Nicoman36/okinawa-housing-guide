@@ -56,3 +56,9 @@ Modern, sharp look: Bricolage Grotesque (display) and Instrument Sans (body), bo
 - The monthly verification queue creates its own `verification` label if it is missing.
 
 The repository on GitHub is now the source of truth; edit here and push, and **Build & deploy** publishes automatically.
+
+## Launch day
+
+1. In `config.json`, set `prelaunch` to `false` (it currently adds `noindex` to every page and blocks crawlers in `robots.txt`), and replace `site_name`, `site_name_ja`, `contact_email` and, if you have one, `base_url` for your own domain.
+2. Re-render the link-preview images with the new name: `python3 scripts/make_share_image.py` (needs Playwright), and commit `templates/assets/share.png` and `share-ja.png`.
+3. Push. **Build & deploy** publishes, then submit `sitemap.xml` in Google Search Console.

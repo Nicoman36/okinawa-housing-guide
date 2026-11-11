@@ -406,3 +406,7 @@ label.chk input,.pick input{min-width:24px;min-height:24px;width:24px;height:24p
 .open-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .open-badge.on{color:var(--ok);background:var(--ok-tint)}
 .open-badge.off{color:var(--quiet);background:var(--quiet-tint)}
+/* long emails and URLs must wrap instead of widening the page */
+.listing-grid>*{min-width:0}
+.actions-card a,.actions-card .btn,dd,.facts dd,td{overflow-wrap:anywhere}
+.actions-card .btn{white-space:normal;height:auto;min-height:44px;text-align:center}

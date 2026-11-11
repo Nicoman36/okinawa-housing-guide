@@ -111,6 +111,7 @@ def build_checklist():
         "Write your must-haves: bedrooms, number of cars (parking spaces), pets, school or base distance, air-conditioning, a washer hookup.",
         "Decide how you will cope in Japanese: ask the agency about English support, or bring a Japanese-speaking friend or colleague to key meetings."]),
      ("2. Choose and contact agencies", "Contact three, not one. Prices and attitudes vary.", [
+        "Start early: in 2026 off-base vacancies were under 4% and families averaged three to five weeks to find a home (Stars and Stripes, August 2026). Contact agencies before you arrive if you can.",
         "Pick three agencies from the <a href='%s'>directory</a>. Include one Japanese-run agency if you can handle Japanese paperwork: <a href='%s'>Japanese agencies</a>." % (url("/find/"), url("/local-agencies/")),
         "Ask each: English support? Experience with U.S. housing-office lease addenda and inspections? How much total up front?",
         "Check the broker licence number on the listing against the MLIT register (it is linked on every listing page).",
@@ -195,8 +196,9 @@ def build_housing_office():
     def tb(head, rows): return _tbl(head, rows)
     body = f'''<div class="wrap pagehead"><div class="crumbs"><a href="{url("/")}">{T("Home","ホーム")}</a> › Housing office guide</div>
 <h1>Housing office guide: Okinawa military family housing</h1>
-<p class="sub">Everything the Kadena housing office page tells newcomers, in one place: who must live on base, how to apply, who to call, and what the office does for people who rent off base. Read from <a href="https://www.kadena.af.mil/Agencies/Okinawa-Family-Housing/" rel="noopener nofollow">the Okinawa Family Housing page</a> on 25 October 2026. It shows no update date, so confirm by phone.</p>
+<p class="sub">Everything the Kadena housing office page tells newcomers, in one place: who must live on base, how to apply, who to call, and what the office does for people who rent off base. Read from <a href="https://www.kadena.af.mil/Agencies/Okinawa-Family-Housing/" rel="noopener nofollow">the Okinawa Family Housing page</a> on 25 October 2026, with Stars and Stripes reporting through 25 September 2026 added on 11 November 2026. The official page shows no update date, so confirm by phone.</p>
 <div class="callout info"><b>One office for every service.</b> Kadena’s housing office handles Marines, Sailors, Soldiers and Airmen, whatever base you are assigned to. Camp Foster, Kinser and Courtney have satellite counters of the same office, not separate offices.</div>
+<div class="callout"><b>Housing is tight right now (autumn 2026).</b> Stars and Stripes reported that only 317 of about 8,400 off-base rentals in the military program were vacant in August, and that arriving families were averaging three to five weeks to find a home. The 18th Wing commander said new families could spend up to three months in temporary lodging, and temporary lodging was extended from 20 to 45 days during PCS season. If you can, plan for a longer search and ask your sponsor about arrival timing. <a href="https://www.stripes.com/branches/air_force/2026-08-31/okinawa-military-housing-shortage-22687502.html" rel="noopener nofollow">Aug 31</a> · <a href="https://www.stripes.com/theaters/asia_pacific/2026-09-25/housing-shortage-okinawa-japan-22958889.html" rel="noopener nofollow">Sept 25</a></div>
 <div class="callout info"><b>Rules depend on your service, status and orders, and change.</b> This is a plain-language summary, not official guidance. The official page also hosts forms, policies, floor plans and the waiting-list file, which we do not copy.</div>
 <nav class="toc" aria-label="On this page"><a href="#assign">Who lives on base</a> · <a href="#apply">Applying</a> · <a href="#offbase">If you live off base</a> · <a href="#perks">Appliances and furniture</a> · <a href="#pets">Pets</a> · <a href="#mold">Mold tips</a> · <a href="#contacts">Contacts</a> · <a href="#maint">Maintenance</a> · <a href="#tmo">Moving offices</a></nav>
 <h2 id="assign">Who must live on base</h2><ul class="plain">
@@ -205,7 +207,7 @@ def build_housing_office():
 <li><b>“Live Where You Work.”</b> Housing is assigned by two locations, based on the duty location on your orders.</li>
 <li><b>Eligible for government housing:</b> military members with authorized dependents, military-married-to-military couples assigned to the same or adjacent base and living together, and Key and Essential Personnel.</li>
 <li><b>No home on arrival?</b> Stay on the waiting list in the “Lease Bypass” category. After 12 months you are contacted when a home matches your grade and entitlement. Declining that home removes you from the list.</li>
-<li><b>Moving off post after 12 months.</b> Occupancy in grade and entitlement must be at or above 90% in both your primary and secondary assignment locations, your command must concur, and it is a convenience move that is not funded.</li>
+<li><b>Moving off post later.</b> Stars and Stripes reported on 31 August 2026 that families in military housing must now stay at least <b>24 months</b> (up from 12) before asking to move off base at their own expense. The Kadena page we read still described 12 months, with occupancy at or above 90% in both your assignment locations, command concurrence, and no funding for the move. Ask the office which rule applies to you.</li>
 <li><b>DoD civilians</b> live off post. On-post homes are not currently offered to them, except for the Key and Essential Personnel List, controlled by the 18th Wing with input from MCIPAC, USN and USAG-Okinawa. Key and Essential positions are designated by senior island leaders as critical in emergencies, and the policy is available at the housing office.</li>
 <li><b>Unaccompanied personnel:</b> each service houses its own members. Ask your unit, sponsor or family readiness officer.</li></ul>
 <h2 id="apply">Applying for government housing</h2><ul class="plain">
@@ -217,7 +219,7 @@ def build_housing_office():
 <h2 id="offbase">If you rent off base</h2><ul class="plain">
 <li><b>Check with the Housing Referral Office before you commit.</b> Off-base correspondence: {M("718ces.cehmf.housingreferral@us.af.mil")}. Pre-final inspections: {M("718ces.cehc@us.af.mil")}.</li>
 <li><b>Lease review.</b> Stars and Stripes reports the office reviews leases for consistency, and does not approve rents, which agencies and owners set.</li>
-<li><b>Inspections.</b> Stars and Stripes reported that on 28 August 2026 the office stopped requiring re-inspection of approved off-base homes at each tenant move-out. Ask what applies to you.</li>
+<li><b>Inspections.</b> Stars and Stripes reported that on 28 August 2026 the office stopped requiring re-inspection of approved off-base homes at each tenant move-out, and that eight extra inspectors were added to its 26 permanent off-base inspectors. Inspection appointments were still a common complaint, so book early.</li>
 <li><b>Pets are not considered in assignments.</b> You may be placed off post, and about 1 in 3 families live off post.</li>
 <li>For allowances while renting, see the <a href="{url("/guides/oha/")}">OHA guide</a>. To end an on- or off-base housing arrangement, use the “Terminate On/Off Base Housing” form on the official page.</li></ul>
 <h2 id="perks">Appliances, furniture and yards</h2><ul class="plain">
@@ -358,11 +360,11 @@ def _src(items):
     li = "".join(f'<li><a href="{u}" rel="noopener nofollow">{t}</a>{(" — " + n) if n else ""}</li>' for t, u, n in items)
     return f'<h2>Sources</h2><ul class="plain tight">{li}</ul>'
 
-def _guide(slug, title, desc, lede, inner, srcs, note="", related=()):
+def _guide(slug, title, desc, lede, inner, srcs, note="", related=(), reviewed="25 October 2026"):
     rel = " · ".join(f'<a href="{url("/guides/" + s + "/")}">{t}</a>' for s, t, _ in GUIDES if s != slug and s in related) if related else ""
     body = f'''<div class="wrap pagehead prose"><div class="crumbs"><a href="{url("/")}">Home</a> › <a href="{url("/guides/")}">Guides</a> › {title}</div>
 <h1>{title}</h1><p class="sub">{lede}</p>
-<div class="callout info"><b>General information, reviewed 25 October 2026.</b> Rules depend on your service, status and orders, and they change. {note}Your housing office and finance office have the final say. This is not legal or financial advice.</div>
+<div class="callout info"><b>General information, reviewed {reviewed}.</b> Rules depend on your service, status and orders, and they change. {note}Your housing office and finance office have the final say. This is not legal or financial advice.</div>
 {inner}{_src(srcs)}
 <p class="sub" style="margin-top:22px">Related: {rel} · <a href="{url("/checklist/")}">checklist</a> · <a href="{url("/costs/")}">up-front costs</a> · <a href="{url("/glossary/")}">glossary</a></p></div>'''
     page(f"/guides/{slug}/", f"{title} — Okinawa housing", desc, body, cur="guides")
@@ -374,6 +376,8 @@ def _tbl(head, rows):
 
 def _ul(items): return '<ul class="plain">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
 
+S_STR_AUG = ("Stars and Stripes, 31 Aug 2026: Air Force Okinawa housing shortage", "https://www.stripes.com/branches/air_force/2026-08-31/okinawa-military-housing-shortage-22687502.html", "vacancies, rent-increase requests, 24-month rule, lodging")
+S_STR_SEP = ("Stars and Stripes, 25 Sept 2026: Housing shortage on Okinawa", "https://www.stripes.com/theaters/asia_pacific/2026-09-25/housing-shortage-okinawa-japan-22958889.html", "temporary lodging, inspectors, agency waiting lists")
 S_STRIPES_OHA = ("Stars and Stripes, 11 May 2026: Okinawa housing allowance increase", "https://www.stripes.com/theaters/asia_pacific/2026-05-11/oha-okinawa-kadena-air-force-kadena-21636999.html", "rates, increase, agency rent ranges")
 S_KADENA_HS = ("Kadena: Housing shortage, what you should know", "https://www.kadena.af.mil/News/Display/Article/3948579/housing-shortage-what-you-should-know/", "")
 S_KADENA_OFH = ("Okinawa Family Housing (Kadena)", "https://www.kadena.af.mil/Agencies/Okinawa-Family-Housing/", "")
@@ -385,7 +389,8 @@ S_VEH = ("Kadena: Vehicle documentation 101", "https://www.kadena.af.mil/News/Di
 S_MOLD = ("Stars and Stripes: Mold complaints in Okinawa housing (c. 2003)", "https://www.stripes.com/living/mold-complaints-in-okinawa-housing-slowly-prompting-changes-1.10883", "old article, undated; used only for general lessons")
 
 def g_move_in():
-    inner = f'''<h2>The day before</h2>{_ul([
+    inner = f'''<div class="callout"><b>Expect a longer search in 2026.</b> Off-base vacancies were under 4% in August, and arriving families averaged three to five weeks to find a home (Stars and Stripes). Keep temporary-lodging receipts and stay in touch with your sponsor and the housing office.</div>
+<h2>The day before</h2>{_ul([
  "<b>Get the final fee list in writing</b> and pay only by the method it names. Keep every receipt. See <a href='%s'>up-front costs</a>." % url("/costs/"),
  "<b>Confirm the exact handover time and who meets you</b> (agent, landlord or both), and whether you need an interpreter.",
  "<b>Ask for the key count</b> and for any spare, mailbox, gate and carport keys or remotes.",
@@ -405,10 +410,16 @@ def g_move_in():
  "<b>Allowances:</b> ask your finance office about the Move-In Housing Allowance and what receipts to keep. <a href='%s'>OHA guide</a>." % url("/guides/oha/"),
  "<b>Neighbors:</b> introduce yourself and learn the building rules. Walls absorb odors and sound; ventilate when cooking strongly and avoid smoking indoors (OIST)."])}
 <h2>Your move-in kit</h2><p>Camera or phone with space, a notebook, a tape measure (for the carport and furniture), a power strip and an A-to-B adapter for older two-prong outlets (Japan uses 100 V), dehumidifier packs, and the agency’s emergency number.</p>'''
-    _guide("move-in", "Move-in day guide", "A step-by-step move-in guide for renters in Okinawa: handover, inspection photos, utilities, trash and the first week.", "From handover to your first week: what to do, in order, so your deposit and your sanity survive.", inner, [S_OIST, S_TYPHOON, S_OHA], related=("avoid-problems", "living-in-okinawa", "oha"))
+    _guide("move-in", "Move-in day guide", "A step-by-step move-in guide for renters in Okinawa: handover, inspection photos, utilities, trash and the first week.", "From handover to your first week: what to do, in order, so your deposit and your sanity survive.", inner, [S_OIST, S_TYPHOON, S_OHA, S_STR_AUG], related=("avoid-problems", "living-in-okinawa", "oha"))
 
 def g_rent():
     inner = f'''<p>There is no official, public rent index for Okinawa, so this page sticks to what we can source and tells you how to check the rest. We would rather leave a gap than invent a number.</p>
+<h2>The market right now (autumn 2026)</h2>{_ul([
+ "<b>Very few vacancies.</b> The Air Force told Stars and Stripes that 317 of about 8,400 off-base rentals in the military program were vacant in August, under 4%.",
+ "<b>Rents rose after the allowance did.</b> The housing office received more than 230 landlord requests for rent increases in the two months after the May 2026 allowance change, per an 18th Wing email reported on 31 August.",
+ "<b>Some owners are leaving.</b> Officials point to homes being converted into vacation rentals. Registered private-lodging (minpaku) properties rose from 879 in July 2019 to 1,897 in July 2026, per Japan Tourism Agency data cited by Stripes.",
+ "<b>Agencies are busy.</b> Seaside Housing (about 700 military-connected families) had about 250 families on its waiting list and no available homes on 16 September; Tomiya Housing said it gets about 10 calls or emails a day from U.S. families, against zero to four a month last year.",
+ "<b>What to do:</b> contact several agencies early, be ready to decide quickly once you have viewed a home, and still get every fee in writing before paying."])}
 <h2>Who sets the rent</h2>{_ul([
  "<b>Agencies and owners set rents.</b> The Kadena housing commander said rents are set by agencies and property owners, not approved by the housing office, which reviews leases for consistency with housing policies (Stars and Stripes, May 2026).",
  "<b>Rents track the allowance.</b> The 18th Wing commander said landlords were matching the higher local civilian housing allowance, and that service members had been paying about $300 a month out of pocket on average before the May 2026 increase.",
@@ -432,7 +443,7 @@ def g_rent():
  "<b>Convert at today’s rate and re-check.</b> Rent is in yen; allowances are adjusted for exchange rates, so your out-of-pocket changes when the yen moves.",
  "<b>Get three quotes</b> from agencies in the <a href='%s'>directory</a>, including one <a href='%s'>Japanese-run</a> agency if you can manage the paperwork." % (url("/find/"), url("/local-agencies/"))])}
 <h2>Gaps we are filling</h2><p>We do not yet publish rent ranges by town or home type. If you have a recent lease or quote you are willing to share without personal details, <a href="{url("/suggest-edit/")}">tell us</a> and we will consider adding anonymous ranges once there are enough to avoid identifying anyone.</p>'''
-    _guide("rent-prices", "Rent and pricing guide", "Who sets rents in Okinawa, what figures are published, and how to compare a rental quote.", "What Okinawa rents look like, who sets them, and how to compare a quote without being surprised later.", inner, [S_STRIPES_OHA, S_KADENA_OFH], note="Figures are as reported by Stars and Stripes on 11 May 2026 and may be out of date. ", related=("oha", "avoid-problems"))
+    _guide("rent-prices", "Rent and pricing guide", "Who sets rents in Okinawa, what figures are published, and how to compare a rental quote.", "What Okinawa rents look like, who sets them, and how to compare a quote without being surprised later.", inner, [S_STR_AUG, S_STR_SEP, S_STRIPES_OHA, S_KADENA_OFH], note="Figures are as reported by Stars and Stripes between May and September 2026 and may be out of date. ", related=("oha", "avoid-problems"), reviewed="11 November 2026")
 
 def g_avoid():
     rows = [
@@ -444,7 +455,8 @@ def g_avoid():
      ("“Approved” or “military-friendly” claims","These are the agency’s own words. We found no public official list of approved agencies.","Confirm with the housing office, and check the broker licence on the MLIT register (linked on every listing)."),
      ("Lease has no military exit clause","PCS and transfer orders can end a stay early.","Get the early-termination wording in writing and have the housing office review the lease before you sign."),
      ("Rent raised or fee added at renewal","Owners can raise rents between tenants, and some leases charge a renewal fee.","Read the renewal and notice terms before signing. Ask what the renewal fee is."),
-     ("Paying before seeing the home","Pressure to pay a holding fee for a home you have not viewed.","Never pay before you have viewed the home and received the written fee list."),
+     ("Losing a home while you hesitate","With under 4% vacancy in 2026, good homes can go within days.","Line up documents (orders, ID, housing-office paperwork) before viewing, ask agencies how holds work, and decide quickly once fees are in writing. Speed is no reason to skip the written fee list."),
+ ("Paying before seeing the home","Pressure to pay a holding fee for a home you have not viewed.","Never pay before you have viewed the home and received the written fee list."),
      ("Language gap in the contract","You sign something you do not understand.","Ask for the key-terms explanation (重要事項説明) in English or with an interpreter, and ask for the English summary in writing."),
      ("Parking that does not fit","Carports can be tight for large vehicles.","Measure before signing and ask about extra parking fees."),
      ("Neighbor friction over noise or odor","Walls absorb odor and carry sound.","Ventilate when cooking, avoid smoking indoors, learn trash rules, introduce yourself to neighbors.")]
@@ -494,6 +506,7 @@ def g_oha():
  ["E-6 to E-8, O-3","$1,655.36","about $450"]])}
 <p>Utility and maintenance allowance for all ranks: $661.56 with dependents, $496.17 without. Without dependents the rental allowance is lower (about $140 less for E-1 to E-4, about $1,300 for E-5/O-1/O-2 and about $1,500 for E-6 to E-8/O-3, as reported).</p>
 <p class="sub">These come from a Stars and Stripes article dated 11 May 2026. The increase applies to active-duty members on Okinawa; U.S. Forces Japan said it had nothing to announce about elsewhere in Japan. Rates change, so confirm your exact amount with the DTMO OHA calculator and your finance office.</p>
+<p class="sub">As of 11 November 2026 we found no reports of a further Okinawa rate change since May. After the May increase, the housing office received more than 230 landlord requests to raise rent within two months (Stars and Stripes, 31 August 2026), so check that a quoted rent is still current before you sign.</p>
 <h2>The paperwork</h2>{_ul([
  "<b>DD Form 2367</b> (Individual OHA Report), with a copy of your lease, goes to your approving official. File a new one whenever your housing information changes.",
  "<b>DD Form 2556</b> (Move-In Housing Allowance Claim) is for MIHA Rent, Security and Infectious Disease claims.",
@@ -504,7 +517,7 @@ def g_oha():
  "<b>Keep records.</b> Photos of receipts and the lease help if something is questioned.",
  "<b>Tell your housing office</b> if your lease or rent changes."])}
 <h2>What we could not confirm</h2><p>We could not verify how your payment changes when rent is above or below your allowance, or the current official rate tables, because the sources we could reach do not say. Use the official DTMO calculator and your finance office for those.</p>'''
-    _guide("oha", "Overseas Housing Allowance (OHA) guide", "How the Overseas Housing Allowance works in Okinawa: rental and utility allowance, move-in allowance, forms and the May 2026 increase.", "What OHA pays, what the move-in allowance covers, which forms to file, and what changed in Okinawa in May 2026.", inner, [S_OHA, S_STRIPES_OHA, S_KADENA_HS], note="OHA applies to eligible service members, not to every renter. ", related=("rent-prices", "move-in"))
+    _guide("oha", "Overseas Housing Allowance (OHA) guide", "How the Overseas Housing Allowance works in Okinawa: rental and utility allowance, move-in allowance, forms and the May 2026 increase.", "What OHA pays, what the move-in allowance covers, which forms to file, and what changed in Okinawa in May 2026.", inner, [S_OHA, S_STRIPES_OHA, S_STR_AUG, S_KADENA_HS], note="OHA applies to eligible service members, not to every renter. ", related=("rent-prices", "move-in"), reviewed="11 November 2026")
 
 def build_guides():
     g_move_in(); g_rent(); g_avoid(); g_living(); g_oha()

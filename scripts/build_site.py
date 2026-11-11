@@ -154,10 +154,10 @@ def page(path, title, desc, body, cur="", noindex=False, jsonld=None, extra_head
         alt = "/ja/" if LANG == "en" else en_p
         hl = f'<link rel="alternate" hreflang="en" href="{CFG["base_url"]}{en_p}"><link rel="alternate" hreflang="x-default" href="{CFG["base_url"]}{en_p}">'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
-    robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
+    robots = '<meta name="robots" content="noindex,nofollow">' if CFG.get("prelaunch") else ('<meta name="robots" content="noindex,follow">' if noindex else "")
     full = f'''<!doctype html><html lang="{LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{esc(canon)}">{hl}{robots}
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:locale" content="{"ja_JP" if LANG=="ja" else "en_US"}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:url" content="{esc(canon)}"><meta property="og:site_name" content="{esc(CFG["site_name_ja"] if LANG=="ja" else CFG["site_name"])}"><meta property="og:image" content="{CFG["base_url"]}/assets/share{"-ja" if LANG=="ja" else ""}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(T("Okinawa housing agencies and renting guides","沖縄の不動産会社と賃貸ガイド"))}"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:locale" content="{"ja_JP" if LANG=="ja" else "en_US"}">
 <meta name="color-scheme" content="light dark"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4fe0'/%3E%3Cpath d='M10 9v14h13' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10 9a14 14 0 0 1 13 14' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='2 3.5'/%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{url("/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2")}"><link rel="preload" as="font" type="font/woff2" crossorigin href="{url("/assets/fonts/instrument-sans-latin-wght-normal.woff2")}">
 <link rel="stylesheet" href="{url("/assets/style.css")}">{extra_head}{ld}{ANALYTICS}</head><body>{header(cur, alt)}<main id="main">{body}</main>{footer()}{scripts}<script src="{url("/assets/app.js")}" defer></script></body></html>'''
@@ -742,7 +742,10 @@ def sitemap():
     allp = sorted(pages) + sorted("/ja" + p for p in pages if not p.startswith(EN_ONLY))
     sm = "".join(f'<url><loc>{CFG["base_url"]}{p}</loc><lastmod>{TODAY}</lastmod></url>' for p in allp)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {CFG['base_url']}/sitemap.xml\n")
+    if CFG.get("prelaunch"):
+        write("robots.txt", "# Pre-launch: keep search engines out until config.json prelaunch is false\nUser-agent: *\nDisallow: /\n")
+    else:
+        write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {CFG['base_url']}/sitemap.xml\n")
 
 def build_language():
     build_home(); build_services_index(); build_areas(); build_find(); build_map(); build_guide(); build_local(); build_extra(); build_about(); build_sources(); build_suggest(); build_agencies(); build_privacy()

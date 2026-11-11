@@ -56,6 +56,10 @@
   new MutationObserver(function(){ sync(); fillOpen(); }).observe(document.documentElement,{childList:true,subtree:true});
   setInterval(fillOpen,60000);
   sync(); fillOpen();
+  // tables that scroll sideways on phones must be reachable by keyboard
+  function tabTables(){ document.querySelectorAll('table.data').forEach(function(t){ var sc=t.scrollWidth>t.clientWidth+1;
+    if(sc&&!t.hasAttribute('tabindex')){ t.setAttribute('tabindex','0'); t.setAttribute('role','region'); t.setAttribute('aria-label',T('Table, scroll sideways for more','表（横にスクロールできます）')); } }); }
+  tabTables(); window.addEventListener('resize',tabTables);
 
   function hav(a,b,c,d){ var R=6371,t=Math.PI/180,dl=(c-a)*t,dn=(d-b)*t,h=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a*t)*Math.cos(c*t)*Math.sin(dn/2)*Math.sin(dn/2); return 2*R*Math.asin(Math.sqrt(h)); }
   function find(id){ var r=null; if(window.DIR) window.DIR.locations.forEach(function(x){ if(x.id===id) r=x; }); return r; }
