@@ -10,7 +10,7 @@ A bilingual (English `/`, Japanese `/ja/`) static directory of housing and renta
 5. Read the policy lines on the About and For-agencies pages ("listing is free, no paid placement") and change them if they are not true for you.
 
 ## Layout
-- `data/locations.csv` is the source of truth (27 rows); `data/sources.csv` records where facts came from.
+- `data/locations.csv` is the source of truth (45 rows; see `CLAUDE.md` for the working rules); `data/sources.csv` records where facts came from.
 - `scripts/`: `build_site.py` (generator, stdlib), `validate_data.py`, `geocode.py` (GSI), `stale_report.py`, `check_links.py`, `catalog.py` (services, labels, Japanese), `geo.py` (municipalities).
 - `templates/assets/`: `app.js`, `map.js`, `style.css`.
 - `.github/workflows/`: deploy, geocode, validate (PRs), monthly verification queue. `.github/ISSUE_TEMPLATE/`: forms, used only if `use_github` is true.
